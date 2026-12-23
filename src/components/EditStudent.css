@@ -1,0 +1,69 @@
+
+.edit-container{
+  margin: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  border-radius: 20px;
+  padding-left: 30px;
+}
+
+body.dark .edit-container,
+body.dark .edit-container input,
+body.dark .edit-container select,
+body.dark .edit-container textarea{
+  background: #1e1e1e;
+  color: white;
+  border: 1px solid;
+}
+
+.edit-container h3{
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.edit-form{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  align-items: center;
+}
+
+.edit-container input{
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: rgb(235, 235, 235);
+  margin: 10px;
+}
+
+.edit-container label{
+  font-weight: 500;
+}
+
+.edit-container select,
+.edit-container textarea{
+  width: 200px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-left: 8px;
+  background-color: rgb(235, 235, 235);
+}
+
+.edit-container input:focus,
+.edit-container select:focus,
+.edit-container textarea:focus{
+  border: 1px solid #2196F3;
+  outline: none;
+}
+
+
+.edit-input-group textarea{
+  margin-left: 10px;
+  width: 250px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  padding: 5px;
+}

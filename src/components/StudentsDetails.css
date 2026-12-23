@@ -1,0 +1,258 @@
+body.dark .students-container{
+  background-color: #1e1e1e;
+}
+
+body.dark .students-container h2{
+  color: white;
+}
+
+body.dark .style-model{
+  background: #1e1e1e;
+}
+
+.students-container{
+  background-color: #f5f7fb;
+  min-height: 100vh;
+  width: 100%;
+  padding: 15px;
+  border-radius: 8px;
+  scroll-behavior: smooth;
+}
+
+.students-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+  padding: 10px;
+  color: black;
+}
+
+.add-btn{
+  font-size: 15px;
+  background-color: #4CAF50;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.add-btn:hover{
+  color: #4CAF50;
+  background-color: white;
+}
+
+.search-bar{
+  width: 200px;
+  margin: 0;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+body.dark .search-bar{
+  background: #1e1e1e;
+  color: white;
+}
+
+.search-bar:focus{
+  outline: none;
+  border-color: #007bff;
+}
+
+body.dark .table-card{
+  background-color: #1e1e1e;
+}
+
+body.dark th, 
+body.dark td{
+  border: 1px solid #ccc;
+  color: white;
+} 
+
+body.dark tr:hover{
+  background-color: #7c6b6b3a;
+}
+
+.table-card{
+  padding: 15px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-right: 10px;
+  margin-top: 10px;
+}
+
+.complete-details{
+  cursor: pointer;
+}
+
+table{
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+th{
+  color: #000;
+  padding: 10px;
+  text-align: center;
+}
+
+.address-cl{
+  width: 400px;
+}
+
+tr:hover{
+  background-color: #f5f5f5;
+}
+
+td{
+  padding: 10px;
+  color: #000;
+  border-top: 1px solid;
+  text-align: center;
+}
+
+.edit-btn{
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  padding: 5px 26px;
+  margin-right: 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.delete-btn{
+  background-color: #f44336;
+  margin-top: 5px;
+  color: white;
+  border: none;
+  padding: 5px 20px;
+  border-radius: 6px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.edit-btn:hover,
+.delete-btn:hover{
+  color: white;
+  transform: scale(1.05);
+}
+
+.student-name{
+  cursor: pointer;
+}
+
+.button-container{
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  column-gap: 10px;
+}
+
+.button-container button{
+  padding: 8px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.button-container button:hover{
+  transform: scale(1.05);
+}
+
+.update-btn{
+  background-color: #007bff;
+  color: white;
+  border-radius: 5px;
+}
+
+.cancel-btn{
+  background-color: gainsboro;
+  border-radius: 8px;
+}
+
+.mobile-view{
+  display: none;
+}
+
+.mobile-card{
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background-color: #fff;
+}
+
+.card-actions button{
+  padding: 8px 25px;
+  border: none;
+  border-radius: 8px;
+}
+
+.card-actions{
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.pagination{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pagination button{
+  border: none;
+  background-color: rgb(206, 198, 198);
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pagination button:disabled{
+  cursor: not-allowed;
+}
+
+body.dark .mobile-card{
+  background: #1e1e1e;
+  color: white;
+}
+
+@media (max-width : 650px){
+  .table-card{
+    display: none;
+  }
+
+  .mobile-view{
+    display: block;
+  }
+}
+
+@media (max-width : 768px){
+  .edit-form{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width : 915px){
+  .students-header{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .add-btn{
+    width: 100%;
+  }
+}
