@@ -11,15 +11,23 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+const dns = require('dns');
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
+require('dotenv').config();
+
 app.get("/", (req, res) => res.send("backend is working"));
 
 mongoose
-  .connect("mongodb://localhost:27017/student_information")
-  .then(() => console.log("Mongodb is connected"))
-  .catch((err) => console.log(err));
+  .connect(process.env.MONGO_URL)
+  .then(() => console.log("MongoDB Atlas connected"))
+  .catch((err) => console.log("MongoDB connection error:", err));
 
-app.listen(5000, () => {
-  console.log("server running on http://localhost:5000");
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
 
 const DEFAULT_ADMIN_ID = process.env.DEFAULT_ADMIN_ID;
@@ -34,7 +42,7 @@ const verifyToken = (req, res, next) => {
 
     const token = header.split(" ")[1];
 
-    jwt.verify(token, "secretkey", (err, decoded) => {
+    jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
       if (err) return res.send("Invalid Token");
       req.user = decoded;
       next();
@@ -60,7 +68,7 @@ app.post("/login", async (req, res) => {
 
   if (!isMatch) return res.status(400).json({ message: "Invalid Password" });
 
-  const token = jwt.sign({ id: user._id, role: user.role }, "secretkey");
+  const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET);
 
   res.json({
     message: "Login Successful",
