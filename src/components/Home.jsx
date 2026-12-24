@@ -7,6 +7,7 @@ import GenderPieChart from './charts/GenderPieChart';
 import AttendancePieChart from './charts/AttendancePieChart';
 import ResultPieChart from './charts/ResultPieChart';
 import './Home.css';
+import API_URL from '../config';
 
 export default function Home({ students, setStudents }) {
   
@@ -36,7 +37,7 @@ export default function Home({ students, setStudents }) {
       const adminId = JSON.parse(localStorage.getItem('adminId'));
       const token = localStorage.getItem('token');
 
-      const response = await fetch(`http://localhost:5000/students/${adminId}`, {
+      const response = await fetch(API_URL+`/students/${adminId}`, {
         method : 'GET',
         headers : {
           Authorization : `Bearer ${token}`,

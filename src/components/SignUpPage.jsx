@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
 import './SignUpPage.css';
+import API_URL from '../config';
 
 export default function SignUpPage({ email, setEmail, password, setPassword, name, setName }) {
 
@@ -11,7 +12,7 @@ export default function SignUpPage({ email, setEmail, password, setPassword, nam
 
     e.preventDefault();
 
-    const response = await fetch('http://localhost:5000/signup', {
+    const response = await fetch(API_URL+'/signup', {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

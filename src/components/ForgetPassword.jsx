@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useNavigate } from "react-router"
 import { toast } from "react-toastify";
 import './ForgetPassword.css';
+import API_URL from '../config';
 
 export default function ForgetPassword() {
 
@@ -11,7 +12,7 @@ export default function ForgetPassword() {
   const handleSendOtp = async (e) => {
     e.preventDefault();
 
-    const res = await fetch('http://localhost:5000/send-otp', {
+    const res = await fetch(API_URL+'/send-otp', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

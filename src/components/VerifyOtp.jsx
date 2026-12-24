@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router";
 import { toast } from "react-toastify";
 import './VerifyOtp.css';
+import API_URL from '../config';
 
 export default function VerifyOtp() {
   const [otp, setOtp] = useState('');
@@ -55,7 +56,7 @@ export default function VerifyOtp() {
       return;
     };
 
-    const res = await fetch('http://localhost:5000/verify-otp', {
+    const res = await fetch(API_URL+'/verify-otp', {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json'
@@ -84,7 +85,7 @@ export default function VerifyOtp() {
 
     if(coolDown > 0) return;
 
-    const res = await fetch('http://localhost:5000/send-otp', {
+    const res = await fetch(API_URL+'/send-otp', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router"
 import defaultprofile from "../assets/user.png";
 import './StudentProfile.css';
+import API_URL from '../config';
 
 export default function StudentProfile({ setEditingStudent, setFormValues }) {
 
@@ -13,7 +14,7 @@ export default function StudentProfile({ setEditingStudent, setFormValues }) {
 
     const token = localStorage.getItem('token');
 
-    const response = await fetch(`http://localhost:5000/students/single/${id}`, {
+    const response = await fetch(API_URL+`/students/single/${id}`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${token}`,

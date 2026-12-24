@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { toast } from 'react-toastify';
 import './AddStudent.css';
 import { Navigate, useNavigate } from 'react-router';
+import API_URL from '../config';
 
 export default function AddStudent() {
 
@@ -41,7 +42,7 @@ export default function AddStudent() {
     setTimeout(async () => {
       e.preventDefault();
 
-      const response = await fetch('http://localhost:5000/students', {
+      const response = await fetch(API_URL+'/students', {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,

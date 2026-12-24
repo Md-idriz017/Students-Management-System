@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import './LoginPage.css';
+import API_URL from '../config';
 
 export function LoginPage({ email, setEmail, password, setPassword }) {
 
@@ -18,7 +19,7 @@ export function LoginPage({ email, setEmail, password, setPassword }) {
 
     setTimeout(async () => {
 
-      const response = await fetch("http://localhost:5000/login", {
+      const response = await fetch(API_URL+"/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import './EditStudent.css';
 import { useEffect } from "react";
+import API_URL from '../config';
 
 export default function EditStudent({ setStudents, setEditingStudent, setFormValues, formValues, editingStudent }) {
 
@@ -13,7 +14,7 @@ export default function EditStudent({ setStudents, setEditingStudent, setFormVal
 
   useEffect(() => {
     const fetchStudent = async () => {
-      const res = await fetch(`http://localhost:5000/students/single/${id}`, {
+      const res = await fetch(API_URL+`/students/single/${id}`, {
         method: 'GET',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -42,7 +43,7 @@ export default function EditStudent({ setStudents, setEditingStudent, setFormVal
     setTimeout(async () => {
       e.preventDefault();
 
-      const response = await fetch(`http://localhost:5000/students/${id}`, {
+      const response = await fetch(API_URL+`/students/${id}`, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${token}`,

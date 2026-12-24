@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import './StudentsDetails.css';
+import API_URL from '../config';
 
 export default function StudentsDetails({ students, setStudents, setEditingStudent, setFormValues }) {
 
@@ -19,7 +20,7 @@ export default function StudentsDetails({ students, setStudents, setEditingStude
 
   const fetchStudents = async () => {
     const adminId = JSON.parse(localStorage.getItem('adminId'));
-    const response = await fetch(`http://localhost:5000/students/${adminId}`, {
+    const response = await fetch(API_URL+`/students/${adminId}`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`
@@ -63,7 +64,7 @@ export default function StudentsDetails({ students, setStudents, setEditingStude
 
   const handleDelete = async (id) => {
 
-    const res = await fetch(`http://localhost:5000/students/${id}`, {
+    const res = await fetch(API_URL+`/students/${id}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${token}`,

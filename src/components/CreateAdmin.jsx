@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
+import API_URL from '../config';
 import './CreateAdmin.css';
 
 export default function CreateAdmin() {
@@ -18,7 +19,7 @@ export default function CreateAdmin() {
 
       const token = localStorage.getItem('token');
 
-      const response = await fetch('http://localhost:5000/create-admin', {
+      const response = await fetch(API_URL+'/create-admin', {
         method: 'POST',
         headers: {
           Authorization: ` Bearer ${token}`,

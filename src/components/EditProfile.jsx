@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
+import API_URL from '../config';
 import './EditProfile.css';
 
 export default function EditProfile() {
@@ -22,7 +23,7 @@ export default function EditProfile() {
     const fetchData = async () => {
       const token = localStorage.getItem('token');
 
-      const response = await fetch('http://localhost:5000/my-student-profile', {
+      const response = await fetch(API_URL+'/my-student-profile', {
         headers: {
           Authorization: ` Bearer ${token}`
         }
@@ -46,7 +47,7 @@ export default function EditProfile() {
 
     const token = localStorage.getItem('token');
 
-    const res = await fetch('http://localhost:5000/complete-profile', {
+    const res = await fetch(API_URL+'/complete-profile', {
       method: 'PUT',
       headers: {
         Authorization: ` Bearer ${token}`,

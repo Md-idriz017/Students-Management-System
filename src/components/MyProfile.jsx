@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react"
 import { useNavigate } from "react-router"
 import defaultprofile from "../assets/user.png";
 import './StudentProfile.css';
+import API_URL from '../config';
 
 export default function MyProfile() {
 
@@ -31,7 +32,7 @@ export default function MyProfile() {
       navigate('/')
     }
 
-    const response = await fetch(`http://localhost:5000/my-student-profile`, {
+    const response = await fetch(API_URL+`/my-student-profile`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${token}`,
